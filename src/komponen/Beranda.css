@@ -1,0 +1,106 @@
+.highlights-section {
+  background-color: var(--color-bg-dark);
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 576px) {
+  .highlights-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 992px) {
+  .highlights-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3rem 2rem;
+  border-radius: var(--border-radius-lg);
+  transition: var(--transition-smooth);
+  height: 100%;
+}
+
+.highlight-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  background: rgba(30, 33, 40, 0.9);
+}
+
+.highlight-icon {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(212, 175, 55, 0.1);
+  border-radius: 50%;
+  display: inline-flex;
+}
+
+.highlight-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+  color: var(--color-text-main);
+}
+
+.stats-section {
+  position: relative;
+  background: linear-gradient(to right, rgba(15, 17, 21, 0.95), rgba(15, 17, 21, 0.9)), url('../assets/images/history.png') center/cover no-repeat;
+  background-attachment: fixed; /* Parallax effect */
+  padding: 8rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .stats-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .stat-box {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+.stat-box {
+  text-align: center;
+}
+
+.stat-box h3 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+@media (min-width: 992px) {
+  .stat-box h3 {
+    font-size: 4.5rem;
+  }
+}
+
+.stat-box p {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.8);
+}

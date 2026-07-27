@@ -1,0 +1,45 @@
+.floating-buttons {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 999;
+}
+
+.fab {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, background 0.3s ease;
+  color: #fff;
+}
+
+.fab:hover {
+  transform: scale(1.1);
+}
+
+.fab-chat {
+  background-color: #25D366; /* WhatsApp Green */
+  color: white;
+}
+
+.fab-chat:hover {
+  background-color: #128C7E;
+}
+
+.fab-top {
+  background-color: var(--color-primary);
+  color: #000;
+}
+
+.fab-top:hover {
+  background-color: var(--color-primary-dark);
+}

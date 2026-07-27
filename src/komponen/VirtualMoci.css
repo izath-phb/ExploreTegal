@@ -1,0 +1,175 @@
+.virtual-moci-section {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: var(--color-bg-card);
+  border-radius: var(--border-radius-lg);
+  margin: 4rem auto;
+  max-width: 800px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.moci-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2rem;
+  position: relative;
+  height: 350px;
+}
+
+.moci-pot {
+  width: 120px;
+  height: 100px;
+  background: #8b4513; /* Clay color */
+  border-radius: 50% 50% 30% 30%;
+  position: absolute;
+  top: 20px;
+  right: 50%;
+  transform-origin: center right;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 5;
+  box-shadow: inset -10px -10px 20px rgba(0,0,0,0.5);
+}
+
+.moci-pot::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 30px;
+  width: 60px;
+  height: 20px;
+  background: #7a3a0e;
+  border-radius: 50%;
+}
+
+/* Handle */
+.moci-pot::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: -30px;
+  width: 40px;
+  height: 50px;
+  border: 15px solid #8b4513;
+  border-radius: 50%;
+  border-right-color: transparent;
+}
+
+/* Spout */
+.moci-spout {
+  position: absolute;
+  top: 30px;
+  right: -25px;
+  width: 40px;
+  height: 20px;
+  background: #8b4513;
+  border-radius: 10px;
+  transform: rotate(-20deg);
+}
+
+.moci-pot.pouring {
+  transform: rotate(35deg) translateX(40px) translateY(-10px);
+}
+
+.moci-cup {
+  width: 80px;
+  height: 70px;
+  background: #ddd;
+  border-radius: 10px 10px 40px 40px;
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-10px);
+  z-index: 2;
+  box-shadow: inset -5px -5px 15px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.tea-liquid {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(139, 69, 19, 0.85); /* Tea color */
+  transition: height 3s ease-out;
+}
+
+.tea-pour-stream {
+  position: absolute;
+  top: 130px;
+  right: calc(50% - 60px);
+  width: 6px;
+  background: rgba(139, 69, 19, 0.8);
+  border-radius: 5px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 1;
+}
+
+.moci-pot.pouring ~ .tea-pour-stream {
+  opacity: 1;
+  height: 90px;
+  animation: wiggle 0.1s infinite;
+}
+
+@keyframes wiggle {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+  100% { transform: translateX(0); }
+}
+
+.steam {
+  position: absolute;
+  bottom: 150px;
+  left: 50%;
+  width: 10px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  filter: blur(5px);
+  opacity: 0;
+}
+
+.steam.active {
+  animation: rise 3s infinite ease-out;
+}
+
+.steam.active:nth-child(2) {
+  left: 55%;
+  animation-delay: 1s;
+}
+
+.steam.active:nth-child(3) {
+  left: 45%;
+  animation-delay: 2s;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  50% { opacity: 0.6; }
+  100% { transform: translateY(-50px) scale(2); opacity: 0; }
+}
+
+.moci-action-btn {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.moci-fact {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: rgba(212, 175, 55, 0.1);
+  border-left: 3px solid var(--color-primary);
+  border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+  text-align: left;
+}
+
+.moci-fact h4 {
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
